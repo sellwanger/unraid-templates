@@ -9,15 +9,24 @@
   <Support>https://github.com/sellwanger/free-games-claimer/issues</Support>
   <Project>https://github.com/sellwanger/free-games-claimer</Project>
   <ReadMe>https://github.com/sellwanger/free-games-claimer/blob/main/docs/CONFIGURATION.md</ReadMe>
-  <Overview>FreeGamesClaimer is a self-hosted scheduler that claims free games across multiple storefronts on its own. Logs in once via your browser session, then keeps watch: daily checks, captcha-aware pause-and-notify when a human is needed, in-app stats showing what got claimed and what's pending.&#xD;
+  <Overview>Free Games Claimer, set up for the German stores: it claims free games on Prime Gaming (luna.amazon.de), Epic Games (store.epicgames.com/de), GOG and Steam for you. Log in to each store once, then it checks on your schedule and notifies you when a captcha or login needs a human. The web panel shows what was claimed and what is pending.&#xD;
 &#xD;
-Open the WebUI (port 7080) and log in to each store in the Sessions tab. Most settings can also be changed later in the panel's Settings tab, which takes priority over the variables below. All variables are optional.</Overview>
+This is a fork of feldorn/free-games-claimer and follows its releases. What is different here:&#xD;
+- German stores: Prime Gaming and Epic Games run on their German sites with a German browser, and the German page texts are recognised. This template turns it on (FGC_REGION=de); enter "us" there for the US/English sites.&#xD;
+- Matrix, XMPP and Telegram have their own fields in the panel settings, in addition to Apprise.&#xD;
+- Optional run summary: one message per run with what each service claimed or failed.&#xD;
+- Choose per service whether it notifies you.&#xD;
+- Focused on games: Microsoft Rewards, FAB and Joybuy are not included. If you want those, use feldorn's original.&#xD;
+&#xD;
+Deutsch: Holt kostenlose Spiele automatisch ab, bei Prime Gaming und Epic Games direkt über die deutschen Shops. Die Weboberfläche ist auf Englisch.&#xD;
+&#xD;
+Getting started: open the WebUI (port 7080), log in to each store in the Sessions tab and set your schedule. Most settings can also be changed in the panel's Settings tab, which takes priority over the variables below. All variables are optional.</Overview>
   <Category>Tools:Utilities</Category>
   <WebUI>http://[IP]:[PORT:7080]</WebUI>
   <TemplateURL>https://raw.githubusercontent.com/sellwanger/unraid-templates/main/templates/free-games-claimer.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/sellwanger/free-games-claimer/main/assets/icon-256.png</Icon>
   <ExtraParams>--shm-size=1g</ExtraParams>
-  <ExtraSearchTerms>free games epic prime gaming amazon gog steam microsoft rewards claimer</ExtraSearchTerms>
+  <ExtraSearchTerms>free games epic prime gaming amazon gog steam claimer german deutsch germany kostenlose spiele</ExtraSearchTerms>
   <Requires>Needs about 1 GB shared memory for the built-in Chromium browser (already set via --shm-size=1g in Extra Parameters). Store logins are done once by hand through the WebUI or noVNC.</Requires>
   <License>AGPL-3.0</License>
   <Screenshot>https://raw.githubusercontent.com/sellwanger/free-games-claimer/main/assets/panel-stats.png</Screenshot>
@@ -28,6 +37,7 @@ Open the WebUI (port 7080) and log in to each store in the Sessions tab. Most se
   <Config Name="WebUI" Target="7080" Default="7080" Mode="tcp" Description="Control panel." Type="Port" Display="always" Required="true" Mask="false">7080</Config>
   <Config Name="noVNC" Target="6080" Default="6080" Mode="tcp" Description="Browser-based VNC, used to solve captchas and log in by hand." Type="Port" Display="always" Required="true" Mask="false">6080</Config>
 
+  <Config Name="Store region (FGC_REGION)" Target="FGC_REGION" Default="de" Mode="" Description="de = Prime Gaming and Epic Games use the German stores (luna.amazon.de, store.epicgames.com/de). Enter us for the US/English sites. Other services are not affected." Type="Variable" Display="always" Required="false" Mask="false">de</Config>
   <Config Name="Notifications (NOTIFY)" Target="NOTIFY" Default="" Mode="" Description="Apprise URL(s) for claim summaries, login issues and captcha pauses, e.g. tgram://bottoken/ChatID or pover://user@token. Several separated by spaces." Type="Variable" Display="always" Required="false" Mask="true"/>
   <Config Name="Public URL (PUBLIC_URL)" Target="PUBLIC_URL" Default="" Mode="" Description="Full external URL of the panel, e.g. https://fgc.example.com. Used for clickable links in notifications." Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="Panel password (PANEL_PASSWORD)" Target="PANEL_PASSWORD" Default="" Mode="" Description="Protects the panel and noVNC with a password. Empty = no login. Can also be set in Settings, Web UI Auth." Type="Variable" Display="always" Required="false" Mask="true"/>
@@ -54,7 +64,4 @@ Open the WebUI (port 7080) and log in to each store in the Sessions tab. Most se
   <Config Name="GOG password (GOG_PASSWORD)" Target="GOG_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
   <Config Name="Steam email (STEAM_EMAIL)" Target="STEAM_EMAIL" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Steam password (STEAM_PASSWORD)" Target="STEAM_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
-  <Config Name="Microsoft email (MS_EMAIL)" Target="MS_EMAIL" Default="" Mode="" Description="Microsoft Rewards account." Type="Variable" Display="advanced" Required="false" Mask="false"/>
-  <Config Name="Microsoft password (MS_PASSWORD)" Target="MS_PASSWORD" Default="" Mode="" Description="" Type="Variable" Display="advanced" Required="false" Mask="true"/>
-  <Config Name="Microsoft OTP key (MS_OTPKEY)" Target="MS_OTPKEY" Default="" Mode="" Description="TOTP secret for automatic 2FA. Not needed for phone push approval." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>

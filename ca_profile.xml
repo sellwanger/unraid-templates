@@ -3,7 +3,7 @@
   <Profile>
 Unraid templates maintained by **sellwanger**.
 
-- **free-games-claimer**: self-hosted scheduler that claims free games on Epic Games, Prime Gaming, GOG, Steam and Microsoft Rewards, with a web panel, captcha-aware pause-and-notify and claim stats.
+- **free-games-claimer**: self-hosted scheduler that claims free games on Epic Games, Prime Gaming, GOG and Steam, set up for the German Epic and Prime Gaming stores, with a web panel, captcha-aware pause-and-notify and claim stats.
 
 Support: please use the support thread linked on each app, or open an issue on GitHub.
   </Profile>
